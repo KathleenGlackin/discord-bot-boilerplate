@@ -1,6 +1,6 @@
 # Discord Bot Boilerplate
 
-A Discord.js bot boilerplate with PostgreSQL, Docker, dynamic command/event/cron loading, and other fun stuff built-in.
+A Discord.js bot boilerplate with PostgreSQL, Docker, dynamic command/event/cron loading, and other fun stuff built-in. Built from what I use to host bots on my desktop.
 
 ## Features
 
@@ -14,7 +14,7 @@ A Discord.js bot boilerplate with PostgreSQL, Docker, dynamic command/event/cron
 - **PostgreSQL pool** — configurable via environment variables
 - **Docker + Compose** — production-ready multi-service setup
 
-## Quick Start
+## Quick Start (after bot credentials have been obtained)
 
 ### 1. Configure environment
 
@@ -93,6 +93,26 @@ module.exports = {
 ```
 
 Then run `npm run deploy-commands` to push the updated command list to Discord.
+
+## Adding Events
+
+Create a file under `events/` (I find it easy to name the files after the event itself, [a full list of Discord.js events can be found here](https://gist.github.com/Iliannnn/f4985563833e2538b1b96a8cb89d72bb)):
+
+```js
+const { Events } = require('discord.js');
+
+module.exports = {
+  name: Events.GuildMemberAdd,
+  // once: true,  // uncomment if this should only fire one time ever
+  async execute(member) {
+    const channel = member.guild.systemChannel;
+    if (!channel) return;
+    await channel.send(`Welcome to the server, ${member}!`);
+  },
+};
+```
+
+No registration needed — the `ready` event loader picks it up automatically.
 
 ## Adding Cron Jobs
 
